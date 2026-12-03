@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Avatar Inteligente - Opción 5 (Modelo 3D Lip-sync Natural)</title>
-    <meta name="description" content="Amelia Modelo 3D: avatar web con sincronización labial natural por visemas en español, parpadeo, respiración y micro-gestos en Canvas HTML5.">
+    <meta name="description"
+        content="Amelia Modelo 3D: avatar web con sincronización labial natural por visemas en español, parpadeo, respiración y micro-gestos en Canvas HTML5.">
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -146,9 +147,13 @@
             <button type="submit" id="btn-send">Enviar 🚀</button>
         </form>
         <div style="margin-top: 10px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
-            <button type="button" id="btn-test" class="btn-sec" onclick="hablar('Hola, soy Amelia en mi versión 3D. ¿En qué puedo colaborarte hoy?')">🔊 Probar</button>
-            <button type="button" id="btn-test-labios" class="btn-sec" onclick="hablar('Mamá, papá, bebé. ¡Excelente! Tu cita médica está confirmada.')">👄 Probar labios</button>
-            <button type="button" id="btn-framing" class="btn-outline" onclick="alternarEncuadre()">🎥 Plano: Busto</button>
+            <button type="button" id="btn-test" class="btn-sec"
+                onclick="hablar('Hola, soy Amelia en mi versión 3D. ¿En qué puedo colaborarte hoy?')">🔊 Probar</button>
+            <button type="button" id="btn-test-labios" class="btn-sec"
+                onclick="hablar('Mamá, papá, bebé. ¡Excelente! Tu cita médica está confirmada.')">👄 Probar
+                labios</button>
+            <button type="button" id="btn-framing" class="btn-outline" onclick="alternarEncuadre()">🎥 Plano:
+                Busto</button>
             <button type="button" id="btn-api" class="btn-outline" onclick="cambiarApiKey()">🔑 Clave API</button>
         </div>
         <p id="status">Escribe una pregunta o presiona Probar. (Agrega <code>?debug</code> a la URL para calibrar.)</p>
@@ -199,9 +204,9 @@
         // 0009: Boca cerrada en reposo (idle perfecto frontal)
         // 0002: Boca semi-abierta con dientes (apertura media frontal / consonantes y vocales cerradas)
         // 0004: Boca abierta completa (apertura máxima frontal / vocales abiertas como 'A')
-        const imgIdle = new Image(); imgIdle.src = 'Img4/Gesticulacion__1_0009.png';
-        const imgMid = new Image(); imgMid.src = 'Img4/Gesticulacion__1_0002.png';
-        const imgHigh = new Image(); imgHigh.src = 'Img4/Gesticulacion__1_0004.png';
+        const imgIdle = new Image(); imgIdle.src = 'Img5/Gesticulacion__1_0009.png';
+        const imgMid = new Image(); imgMid.src = 'Img5/Gesticulacion__1_0002.png';
+        const imgHigh = new Image(); imgHigh.src = 'Img5/Gesticulacion__1_0004.png';
         const ready = (img) => img && img.complete && img.naturalWidth > 0;
 
         // Utilidades
