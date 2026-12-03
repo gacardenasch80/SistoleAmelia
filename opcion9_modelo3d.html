@@ -24,9 +24,9 @@
 
         #avatar-container {
             position: relative;
-            width: 360px;
-            max-width: 90vw;
-            height: 540px;
+            width: 864px;
+            max-width: 95vw;
+            aspect-ratio: 16 / 10;
             max-height: 65vh;
             border-radius: 16px;
             overflow: hidden;
@@ -202,8 +202,8 @@
         // Región de mezcla de los ojos: algo mayor que el ojo para que el borde se difumine sin cortes
         const EYE_BLEND = EYES.map(e => ({ x: e.x, y: e.y, rx: e.rx * 1.9, ry: e.ry * 2.8 }));
 
-        // Lienzo interno HD (proporción 2:3 igual al contenedor 360x540)
-        const W = canvas.width = 720;
+        // Lienzo interno HD (proporción 16:10 igual a los escenarios 3072x1920)
+        const W = canvas.width = 1728;
         const H = canvas.height = 1080;
 
         // Lienzos auxiliares fuera de pantalla
@@ -265,12 +265,13 @@
         let camPulse = 0;
 
         function calcularCamEff(cx, cy, w) {
-            w = Math.min(w, SRC_W, SRC_H * (2 / 3));
-            const h = w * 1.5;
-            camEff.w = w; camEff.h = h;
-            camEff.sx = clamp(cx - w / 2, 0, SRC_W - w);
+            const h = Math.min(w * 1.5, SRC_H);
+            const s = H / h;
+            const wEff = W / s;
+            camEff.w = wEff; camEff.h = h;
+            camEff.sx = cx - wEff / 2;
             camEff.sy = clamp(cy - h / 2, 0, SRC_H - h);
-            camEff.s = W / w;
+            camEff.s = s;
         }
 
         function srcToCanvas(x, y) {
@@ -279,10 +280,12 @@
 
         function drawCam(c, img, align) {
             if (!ready(img)) return;
-            const kx = img.naturalWidth / SRC_W;
-            const ky = img.naturalHeight / SRC_H;
             const ax = align ? align.dx : 0, ay = align ? align.dy : 0;
-            c.drawImage(img, (camEff.sx + ax) * kx, (camEff.sy + ay) * ky, camEff.w * kx, camEff.h * ky, 0, 0, W, H);
+            const dx = (-camEff.sx - ax) * camEff.s;
+            const dy = (-camEff.sy - ay) * camEff.s;
+            const dw = SRC_W * camEff.s;
+            const dh = SRC_H * camEff.s;
+            c.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight, dx, dy, dw, dh);
         }
 
         function alternarEncuadre() {
